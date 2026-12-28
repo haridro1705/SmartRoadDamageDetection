@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:url_launcher/url_launcher.dart'; // Pudhusa add pannirukkom
+import 'package:url_launcher/url_launcher.dart';
 import 'screens/report_camera.dart';
 
 void main() {
@@ -70,7 +70,7 @@ class _MapDashboardScreenState extends State<MapDashboardScreen> {
 
     const LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.high,
-      distanceFilter: 0, 
+      distanceFilter: 0,
     );
 
     _positionStream =
@@ -111,7 +111,11 @@ class _MapDashboardScreenState extends State<MapDashboardScreen> {
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.warning_amber_rounded, color: Colors.white, size: 30),
+            const Icon(
+              Icons.warning_amber_rounded,
+              color: Colors.white,
+              size: 30,
+            ),
             const SizedBox(width: 10),
             Text(
               '⚠️ DANGER AHEAD!\nPothole near ${distance.toInt()} meters!',
@@ -136,7 +140,7 @@ class _MapDashboardScreenState extends State<MapDashboardScreen> {
     _positionStream?.cancel();
     super.dispose();
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -146,7 +150,9 @@ class _MapDashboardScreenState extends State<MapDashboardScreen> {
         actions: [
           IconButton(
             icon: Icon(
-              isAlertEnabled ? Icons.notifications_active : Icons.notifications_off,
+              isAlertEnabled
+                  ? Icons.notifications_active
+                  : Icons.notifications_off,
               color: isAlertEnabled ? Colors.greenAccent : Colors.grey,
             ),
             onPressed: () {
@@ -156,7 +162,9 @@ class _MapDashboardScreenState extends State<MapDashboardScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    isAlertEnabled ? '🔔 Voice Alerts ON' : '🔕 Voice Alerts OFF',
+                    isAlertEnabled
+                        ? '🔔 Voice Alerts ON'
+                        : '🔕 Voice Alerts OFF',
                   ),
                   backgroundColor: isAlertEnabled ? Colors.green : Colors.grey,
                   duration: const Duration(seconds: 2),
@@ -181,18 +189,26 @@ class _MapDashboardScreenState extends State<MapDashboardScreen> {
                 ),
                 MarkerLayer(
                   markers: [
-                    Marker(                      
+                    Marker(
                       point: currentLocation!,
                       width: 40,
                       height: 40,
-                      child: const Icon(Icons.my_location, color: Colors.blue, size: 30),
+                      child: const Icon(
+                        Icons.my_location,
+                        color: Colors.blue,
+                        size: 30,
+                      ),
                     ),
                     ...dangerPotholes.map(
                       (potholeLatLng) => Marker(
                         point: potholeLatLng,
                         width: 40,
                         height: 40,
-                        child: const Icon(Icons.warning_rounded, color: Colors.red, size: 40),
+                        child: const Icon(
+                          Icons.warning_rounded,
+                          color: Colors.red,
+                          size: 40,
+                        ),
                       ),
                     ),
                   ],
@@ -211,17 +227,18 @@ class _MapDashboardScreenState extends State<MapDashboardScreen> {
               dangerPotholes.add(currentLocation!);
             });
 
-            // User-oda Gmail App open pandra pudhu logic
+            // Government email launching logic
             final double lat = currentLocation!.latitude;
             final double lng = currentLocation!.longitude;
             final String mapLink = "https://maps.google.com/?q=$lat,$lng";
-            
+
             final Uri emailLaunchUri = Uri(
               scheme: 'mailto',
-              path: 'nhai_complaints_demo@gmail.com', 
+              path: 'nhai_complaints_demo@gmail.com',
               queryParameters: {
-                'subject': '⚠️ Alert: Road Damage Detected',
-                'body': 'Urgent: New road damage detected.\n\nLocation: Latitude $lat, Longitude $lng\nMap Link: $mapLink\n\nPlease take immediate action.',
+                'subject': '⚠️️ Alert: Road Damage Detected',
+                'body':
+                    'Urgent: New road damage detected.\n\nLocation: Latitude $lat, Longitude $lng\nMap Link: $mapLink\n\nPlease take immediate action.',
               },
             );
 
@@ -229,10 +246,10 @@ class _MapDashboardScreenState extends State<MapDashboardScreen> {
               if (await canLaunchUrl(emailLaunchUri)) {
                 await launchUrl(emailLaunchUri);
               } else {
-                print("Could not launch email app");
+                debugPrint("Could not launch email app");
               }
             } catch (e) {
-              print("Error opening email: $e");
+              debugPrint("Error opening email: $e");
             }
           }
         },

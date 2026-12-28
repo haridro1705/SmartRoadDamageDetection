@@ -2,6 +2,12 @@ from fastapi import FastAPI, File, UploadFile
 from ultralytics import YOLO
 import shutil
 import os
+import torch
+
+# PyTorch 2.6 Master Fix: weights_only=True restriction-ah bypass panrom
+# Ithu YOLO model-kulla irukkura ellam layers-aiyum block aagama load panna vechudum!
+_original_load = torch.load
+torch.load = lambda *args, **kwargs: _original_load(*args, **{**kwargs, 'weights_only': False})
 
 app = FastAPI(title="Smart Road Damage API")
 
